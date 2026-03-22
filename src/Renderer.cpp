@@ -7,13 +7,6 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace {
-struct Vertex {
-    float x, y, z;
-    float u, v;
-};
-}
-
 void Renderer::Initialize(HWND hwnd, int width, int height) {
     hwnd_ = hwnd;
     width_ = width;
@@ -124,52 +117,4 @@ void Renderer::CreateScreenQuad() {
     initData.pSysMem = vertices.data();
 
     ThrowIfFailed(device_->CreateBuffer(&bd, &initData, &vertexBuffer_), "CreateBuffer vertex");
-}
-
-void Renderer::Render(ID3D11Texture2D* source, float scanPos, const Config& cfg) {
-    if (!source) {
-        return;
-    }
-
-    ComPtr<ID3D11ShaderResourceView> srv;
-    ThrowIfFailed(device_->CreateShaderResourceView(source, nullptr, &srv), "CreateShaderResourceView source");
-
-    D3D11_MAPPED_SUBRESOURCE mapped{};
-    ThrowIfFailed(context_->Map(constantBuffer_.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped), "Map constant");
-    auto* params = reinterpret_cast<ShaderParams*>(mapped.pData);
-    params->scanPos = scanPos;
-    params->thickness = cfg.thickness;
-    params->intensity = cfg.intensity;
-    params->padding = 0.0f;
-    context_->Unmap(constantBuffer_.Get(), 0);
-
-    const float clear[4] = {0, 0, 0, 1};
-    context_->OMSetRenderTargets(1, backbufferRTV_.GetAddressOf(), nullptr);
-    context_->ClearRenderTargetView(backbufferRTV_.Get(), clear);
-
-    D3D11_VIEWPORT viewport{};
-    viewport.Width = static_cast<float>(width_);
-    viewport.Height = static_cast<float>(height_);
-    viewport.MinDepth = 0.0f;
-    viewport.MaxDepth = 1.0f;
-    context_->RSSetViewports(1, &viewport);
-
-    const UINT stride = sizeof(Vertex);
-    const UINT offset = 0;
-    context_->IASetInputLayout(inputLayout_.Get());
-    context_->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-    context_->IASetVertexBuffers(0, 1, vertexBuffer_.GetAddressOf(), &stride, &offset);
-
-    context_->VSSetShader(vs_.Get(), nullptr, 0);
-    context_->PSSetShader(ps_.Get(), nullptr, 0);
-    context_->PSSetSamplers(0, 1, sampler_.GetAddressOf());
-    context_->PSSetShaderResources(0, 1, srv.GetAddressOf());
-    context_->PSSetConstantBuffers(0, 1, constantBuffer_.GetAddressOf());
-
-    context_->Draw(6, 0);
-
-    ID3D11ShaderResourceView* nullSRV[] = {nullptr};
-    context_->PSSetShaderResources(0, 1, nullSRV);
-
-    swapChain_->Present(cfg.vsync ? 1 : 0, 0);
 }

@@ -15,6 +15,8 @@ add_executable(MotionSyncStandalone
     src/Config.h
     src/D3DHelpers.cpp
     src/D3DHelpers.h
+    src/Overlay.cpp
+    src/Overlay.h
     src/Renderer.cpp
     src/Renderer.h
     src/Timer.cpp
@@ -23,7 +25,19 @@ add_executable(MotionSyncStandalone
     src/Win32Window.h
 )
 
-target_include_directories(MotionSyncStandalone PRIVATE src)
+set(IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/external/imgui)
+set(IMGUI_SOURCES
+    ${IMGUI_DIR}/imgui.cpp
+    ${IMGUI_DIR}/imgui_draw.cpp
+    ${IMGUI_DIR}/imgui_widgets.cpp
+    ${IMGUI_DIR}/imgui_tables.cpp
+    ${IMGUI_DIR}/backends/imgui_impl_win32.cpp
+    ${IMGUI_DIR}/backends/imgui_impl_dx11.cpp
+)
+
+target_sources(MotionSyncStandalone PRIVATE ${IMGUI_SOURCES})
+
+target_include_directories(MotionSyncStandalone PRIVATE src ${IMGUI_DIR} ${IMGUI_DIR}/backends)
 
 target_compile_definitions(MotionSyncStandalone PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
 
@@ -34,6 +48,8 @@ target_link_libraries(MotionSyncStandalone PRIVATE
     shcore
     user32
     gdi32
+    imm32
+    windowsapp
 )
 
 if (MSVC)

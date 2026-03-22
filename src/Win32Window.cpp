@@ -1,5 +1,6 @@
 #include "Win32Window.h"
 
+#include <backends/imgui_impl_win32.h>
 #include <stdexcept>
 
 namespace {
@@ -57,6 +58,9 @@ bool Win32Window::PumpMessages() {
 }
 
 LRESULT CALLBACK Win32Window::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
+    if (ImGui_ImplWin32_WndProcHandler(hwnd, msg, wParam, lParam)) {
+        return 1;
+    }
     switch (msg) {
     case WM_DESTROY:
         PostQuitMessage(0);
