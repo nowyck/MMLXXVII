@@ -1,0 +1,10 @@
+model = "gpt-5.4"
+
+[project]
+name = "MotionSyncStandalone"
+
+[instructions]
+summary = "Windows C++ app that captures a borderless game window or desktop output, applies a rolling-BFI style post-process in D3D11, and presents the result in a topmost borderless window. Prefer low-latency GPU-to-GPU paths and keep code conservative, buildable, and well-factored."
+
+[policies]
+approval_mode = "on-request"

@@ -1,0 +1,27 @@
+# Build outputs
+/build/
+/out/
+/bin/
+/obj/
+/.vs/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.sln
+*.vcxproj*
+*.user
+*.pdb
+*.ilk
+*.log
+*.tmp
+*.opensdf
+*.sdf
+*.db
+
+# Generated shader binaries
+*.cso
+
+# Runtime
+logs/
+*.runtimeconfig.json
