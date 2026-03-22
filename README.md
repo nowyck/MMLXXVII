@@ -40,6 +40,12 @@ cmake --build build --config Release
 3. Add a `logs/` empty folder.
 4. Zip `MotionSyncBeta` for testers.
 
+### Installer (Inno Setup)
+1. Build `Release` to `build/Release`.
+2. Install [Inno Setup](https://jrsoftware.org/isdl.php) (or use `iscc` if already installed).
+3. Run `iscc packaging/MotionSyncInstaller.iss`.
+4. Output exe is written to `packaging/output/MotionSyncStandalone-Setup.exe`.
+
 ## Run
 - Set your game to **borderless fullscreen**.
 - Run `MotionSyncStandalone.exe`.

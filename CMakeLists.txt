@@ -23,6 +23,7 @@ add_executable(MotionSyncStandalone
     src/Timer.h
     src/Win32Window.cpp
     src/Win32Window.h
+    resources/app.rc
 )
 
 set(IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/external/imgui)

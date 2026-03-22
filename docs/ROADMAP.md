@@ -17,7 +17,7 @@
 - Show capture FPS, render FPS, present interval, and an estimated clarity score.
 - Add a small status line for active backend and target source.
 
-## Milestone 4: packaging (in progress)
+## Milestone 4: packaging ✅
 - Add app icon.
 - Add logs directory.
 - Add installer project.
